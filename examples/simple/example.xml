@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<scheme>
+    <!-- Основные команды Raspberry Pi -->
+    <command name="show">
+        <command name="system">
+            <help>Показать системную информацию</help>
+            <action>
+                <script>uname -a && echo "---" && cat /etc/os-release</script>
+            </action>
+        </command>
+        
+        <command name="cpu">
+            <help>Показать информацию о CPU</help>
+            <action>
+                <script>cat /proc/cpuinfo | grep -E "model name|Hardware|Revision"</script>
+            </action>
+        </command>
+        
+        <command name="memory">
+            <help>Показать использование памяти</help>
+            <action>
+                <script>free -h</script>
+            </action>
+        </command>
+        
+        <command name="temperature">
+            <help>Показать температуру CPU</help>
+            <action>
+                <script>vcgencmd measure_temp</script>
+            </action>
+        </command>
+        
+        <command name="network">
+            <help>Показать сетевые интерфейсы</help>
+            <action>
+                <script>ip addr show</script>
+            </action>
+        </command>
+    </command>
+    
+    <!-- Команды управления -->
+    <command name="reboot">
+        <help>Перезагрузить систему</help>
+        <action>
+            <script>sudo /sbin/reboot</script>
+        </action>
+    </command>
+    
+    <command name="shutdown">
+        <help>Выключить систему</help>
+        <action>
+            <script>sudo /sbin/shutdown -h now</script>
+        </action>
+    </command>
+    
+    <!-- Выход из klish -->
+    <command name="exit">
+        <help>Выйти из интерфейса</help>
+        <action>
+            <builtin>exit</builtin>
+        </action>
+    </command>
+    
+    <command name="quit">
+        <help>Выйти из интерфейса</help>
+        <action>
+            <builtin>exit</builtin>
+        </action>
+    </command>
+</scheme>
